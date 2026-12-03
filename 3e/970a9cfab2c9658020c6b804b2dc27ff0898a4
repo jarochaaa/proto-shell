@@ -1,0 +1,43 @@
+.gitignore
+  s_5aa85af76a47b0::t_b1019495c87a10 1-2
+package-lock.json
+  s_5aa85af76a47b0::t_0a3cc1f3425edf 1-95
+package.json
+  s_5aa85af76a47b0::t_73434e69a889aa 1-27
+src/ChangeLog.tsx
+  s_5aa85af76a47b0::t_2859e1a456d11d 1-114
+src/Navigator.tsx
+  s_5aa85af76a47b0::t_26431a9778970b 1-83
+src/PrototypeShell.tsx
+  s_5aa85af76a47b0::t_3a2a129db57241 1-145
+src/ShellButton.tsx
+  s_5aa85af76a47b0::t_3b5870e72746e2 1-11
+src/css.d.ts
+  s_5aa85af76a47b0::t_c0a04bbe16fb94 1
+src/icons.tsx
+  s_5aa85af76a47b0::t_49e3c38394b5b7 1-12
+src/index.ts
+  s_5aa85af76a47b0::t_78493670f5263b 1-7
+src/shell.css
+  s_5aa85af76a47b0::t_a886ef8593fea9 1-601
+src/types.ts
+  s_5aa85af76a47b0::t_34d8b3fcb81bb0 1-98
+tsconfig.json
+  s_5aa85af76a47b0::t_bf2c82f7f417c1 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3e970a9cfab2c9658020c6b804b2dc27ff0898a4",
+  "prompts": {},
+  "sessions": {
+    "s_5aa85af76a47b0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e22952d0-3d5d-435d-a457-9d9b70fe22ab",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Javier Arocha <arocha.grafico@gmail.com>"
+    }
+  }
+}
