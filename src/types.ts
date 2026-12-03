@@ -29,8 +29,10 @@ export interface FlowsConfig {
   subtitle?: string;
 }
 
-/** What the shell hands to the product and to the extra controls. */
+/** What the shell hands to a product, its controls and its panels. */
 export interface ShellContext {
+  /** Id of the product this context belongs to. */
+  productId: string;
   dark: boolean;
   phone: boolean;
   expanded: boolean;
@@ -46,7 +48,7 @@ export interface PanelConfig {
   id: string;
   label: string;
   icon?: ReactNode;
-  /** Receives `close` and the shell state (e.g. `ctx.dark`). Render a modal using the `ia-layer` / `ia-panel` classes or your own. */
+  /** Receives `close` and the shell state (e.g. `ctx.dark`). Render a modal using the `ps-ia-layer` / `ps-ia-panel` classes or your own. */
   render: (close: () => void, ctx: ShellContext) => ReactNode;
 }
 
@@ -63,36 +65,60 @@ export interface LanguageConfig {
   label?: string;
 }
 
-export interface ShellConfig {
-  /** Heading of the board, e.g. "My Product - Prototype - Direction". */
+/** One product on the board: a web product (fluid box) or a mobile app (device frame). The shell hosts 1 or 2 of them side by side. */
+export interface ProductConfig {
+  /** Unique within the config. */
+  id: string;
+  /** 'web' = fluid box that fills the board height; 'app' = host-supplied device frame at its own size. Default 'web'. */
+  kind?: 'web' | 'app';
+  /** Heading of this product's title card, e.g. "Pelican - Mobile app - Prototype". */
   title: string;
   /** Chips next to the title (user roles, clusters...). */
   tags?: string[];
-  /** Text of the view tag at the top of the side column, e.g. <>View <b>SM1</b></>. */
+  /** Text of the view tag at the top of this product's side column, e.g. <>View <b>SM1</b></>. */
   viewTag?: ReactNode;
-  /** Product Flows drawer + navigator. Omit to hide the button. */
+  /** Adds a "copy link" button next to the view tag. `true` copies the current address; a function returns the address to copy (e.g. one per product). */
+  copyLink?: boolean | (() => string);
+  /** Renders the product. `dark` and `phone` are the toggle states of THIS product. */
+  render: (ctx: ShellContext) => ReactNode;
+  /**
+   * Device frame supplied by the host (Android, iPhone, ...). Wraps the product when `kind` is 'app' or when the Mobile Version toggle is on.
+   * Without it the shell draws its built-in iPhone frame.
+   */
+  frame?: (content: ReactNode, ctx: ShellContext) => ReactNode;
+  /** Product Flows of this product (navigator group). Omit to hide. */
   flows?: FlowsConfig;
-  /** Design change log: markdown files keyed by path, e.g. `import.meta.glob('./changelog/*.md', { query: '?raw', import: 'default', eager: true })`. Omit to hide the button. */
-  changelog?: Record<string, string>;
   /** Extra modal buttons (Information Architecture, concepts, ...). */
   panels?: PanelConfig[];
   /** Buttons that open an external page in a new tab. */
   links?: LinkConfig[];
-  /** Extra buttons in the control panel. Build them with `ShellButton`. */
+  /** Extra buttons in this product's control panel. Build them with `ShellButton`. */
   controls?: (ctx: ShellContext) => ReactNode;
-  /** Built-in toggles. Both default to true; set false when the product cannot support them. */
+  /**
+   * Built-in toggles of this product. Dark defaults to true, phone to true for 'web' and false for 'app' (an app is always framed).
+   * Set dark false for a product that has a single theme; use `initialDark` for one that is dark-only.
+   */
   toggles?: { dark?: boolean; phone?: boolean };
+  /** Start in dark mode (for a dark-only product, together with `toggles.dark: false`). */
+  initialDark?: boolean;
   /** Called after the user flips a built-in toggle (e.g. to switch the product to a skin that supports it). */
   onDarkChange?: (v: boolean) => void;
   onPhoneChange?: (v: boolean) => void;
-  /** App language switch. Omit to hide it. */
+  /** App language switch (changes the product only). Omit to hide it. */
   language?: LanguageConfig;
   /** Content below the controls, e.g. facilitator hints. */
   sidebar?: ReactNode;
-  /** Start with only the product visible (floating button brings the prototype UI back). Default true. */
+  /** Accessible name of the product section. Default: `title`. */
+  productLabel?: string;
+}
+
+export interface ShellConfig {
+  /** One or two products, shown side by side (the board scrolls horizontally when they do not fit). */
+  products: ProductConfig[];
+  /** Design change log (shared): markdown files keyed by path, e.g. `import.meta.glob('./changelog/*.md', { query: '?raw', import: 'default', eager: true })`. Omit to hide the button. */
+  changelog?: Record<string, string>;
+  /** Start with only the first product visible (floating button brings the prototype UI back). Default true. */
   startExpanded?: boolean;
   /** Escape collapses the expanded view unless something matching this selector is open. */
   escapeIgnoreSelector?: string;
-  /** Accessible name of the product section. Default: `title`. */
-  productLabel?: string;
 }

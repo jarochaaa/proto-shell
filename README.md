@@ -23,30 +23,53 @@ Vite needs to read the linked folder: `server: { fs: { allow: ['..'] } }` in `vi
 
 ## Use
 
+The shell hosts **one or two products** side by side: a `web` product (fluid box) and/or an `app` (host-supplied device frame). The board scrolls horizontally when they do not fit. Each product gets its own title card, view tag (+ optional copy-link), control panel, language switch and side column.
+
 ```tsx
 import { PrototypeShell, ShellButton } from 'proto-shell';
 import type { ShellConfig } from 'proto-shell';
 
 const CHANGELOG = import.meta.glob('./changelog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
+const config: ShellConfig = {
+  changelog: CHANGELOG,                              // shared, v1.0.md, v1.1.md ... newest first
+  products: [
+    {
+      id: 'web',
+      title: 'My Product - Prototype',
+      tags: ['Store Manager'],
+      viewTag: <>View <b>V1</b></>,
+      copyLink: true,                                // "Copy link" next to the view tag; or () => url
+      flows: { presets, activeCode, onJump },        // navigator group for this product; omit to hide
+      toggles: { dark: true, phone: true },          // per product; set false when it cannot support one
+      language: { value, options, onChange },        // omit to hide
+      panels: [{ id: 'ia', label: 'Information Architecture', render: (close, ctx) => <MyModal onClose={close} /> }],
+      links: [{ label: 'Research', href: 'https://...' }],
+      controls: (ctx) => <ShellButton pressed={x} onClick={() => setX(!x)}>My toggle</ShellButton>,
+      sidebar: <Hints />,
+      render: ({ dark, phone }) => <MyProduct dark={dark} phone={phone} />,
+    },
+    {
+      id: 'app',
+      kind: 'app',
+      title: 'My App - Prototype',
+      viewTag: <>View <b>M1</b></>,
+      toggles: { dark: false },                      // dark-only app: no toggle ...
+      initialDark: true,                             // ... and it starts dark
+      frame: (content, ctx) => <AndroidFrame>{content}</AndroidFrame>,  // host-supplied device frame
+      render: (ctx) => <MyApp />,
+    },
+  ],
+};
+
 export default function App() {
-  const config: ShellConfig = {
-    title: 'My Product - Prototype',
-    viewTag: <>View <b>V1</b></>,
-    changelog: CHANGELOG,                        // v1.0.md, v1.1.md ... newest first
-    flows: { presets, activeCode, onJump },      // omit to hide Product Flows
-    toggles: { dark: true, phone: true },        // set false when the product cannot support one
-    language: { value, options, onChange },      // omit to hide the language switch
-    panels: [{ id: 'ia', label: 'Information Architecture', render: (close, ctx) => <MyModal onClose={close} /> }],
-    links: [{ label: 'Research', href: 'https://...' }],
-    controls: (ctx) => <ShellButton pressed={x} onClick={() => setX(!x)}>My toggle</ShellButton>,
-    sidebar: <Hints />,
-  };
-  return <PrototypeShell config={config}>{({ dark, phone }) => <MyProduct dark={dark} phone={phone} />}</PrototypeShell>;
+  return <PrototypeShell config={config} />;
 }
 ```
 
-`dark` and `phone` are only state: the product decides what to do with them (swap its theme tokens, force its mobile layout). The shell sets `data-dark` on the `.product` element and wraps the product in an iPhone frame when `phone` is on.
+`dark` and `phone` are only state, per product: the product decides what to do with them (swap its theme tokens, force its mobile layout). The shell sets `data-dark` on the product box. For `kind: 'web'` the Mobile Version toggle wraps the product in `frame` (yours) or the built-in iPhone frame; for `kind: 'app'` the product is always framed. Expanded mode and phone widths (< 1100 px) show the first product only. Product Flows shows one group per product.
+
+All CSS classes are prefixed `ps-` and variables `--ps-*`, so they do not collide with the host project.
 
 ### Change log format
 

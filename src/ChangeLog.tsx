@@ -59,20 +59,20 @@ export function ChangeLog({ files, onClose }: { files: Record<string, string>; o
   }, [onClose]);
   const shown = useMemo(() => (pick === 'all' ? VERSIONS : VERSIONS.filter((v) => v.id === pick)), [pick, VERSIONS]);
   return (
-    <div className="ia-layer">
-      <div className="ia-backdrop" onClick={onClose} aria-hidden />
-      <div className="ia-panel cl-panel" role="dialog" aria-modal="true" aria-label="Design Change Log" tabIndex={-1} ref={ref}>
-        <header className="ia-head">
+    <div className="ps-ia-layer">
+      <div className="ps-ia-backdrop" onClick={onClose} aria-hidden />
+      <div className="ps-ia-panel ps-cl-panel" role="dialog" aria-modal="true" aria-label="Design Change Log" tabIndex={-1} ref={ref}>
+        <header className="ps-ia-head">
           <div>
             <h2>Design Change Log</h2>
             <p>What each published version of the prototype brings, newest first.</p>
           </div>
-          <button type="button" className="ia-close" onClick={onClose} aria-label="Close">
+          <button type="button" className="ps-ia-close" onClick={onClose} aria-label="Close">
             ×
           </button>
         </header>
-        <div className="ia-tools">
-          <div className="ia-chips" role="group" aria-label="Version">
+        <div className="ps-ia-tools">
+          <div className="ps-ia-chips" role="group" aria-label="Version">
             {['all', ...VERSIONS.map((v) => v.id)].map((k) => (
               <button key={k} type="button" aria-pressed={pick === k} onClick={() => setPick(k)}>
                 {k === 'all' ? 'All versions' : k}
@@ -80,15 +80,15 @@ export function ChangeLog({ files, onClose }: { files: Record<string, string>; o
             ))}
           </div>
         </div>
-        <div className="ia-scroll cl-scroll">
+        <div className="ps-ia-scroll ps-cl-scroll">
           {shown.map((v, i) => (
-            <article key={v.id} className="cl-ver">
+            <article key={v.id} className="ps-cl-ver">
               <h3>
                 {v.title}
-                {i === 0 && pick === 'all' && <span className="cl-latest">Latest</span>}
+                {i === 0 && pick === 'all' && <span className="ps-cl-latest">Latest</span>}
               </h3>
               {v.intro.map((p) => (
-                <p key={p} className="cl-intro">
+                <p key={p} className="ps-cl-intro">
                   {rich(p)}
                 </p>
               ))}
@@ -98,7 +98,7 @@ export function ChangeLog({ files, onClose }: { files: Record<string, string>; o
                   <ul>
                     {s.items.map((it) => (
                       <li key={it.text}>
-                        {it.tag && <span className={`cl-tag cl-tag--${it.tag.toLowerCase()}`}>{it.tag}</span>}
+                        {it.tag && <span className={`ps-cl-tag ps-cl-tag--${it.tag.toLowerCase()}`}>{it.tag}</span>}
                         <span>{rich(it.text)}</span>
                       </li>
                     ))}
