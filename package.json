@@ -1,0 +1,27 @@
+{
+  "name": "proto-shell",
+  "version": "0.1.0",
+  "description": "Prototype testing shell: expand button, control panel, dark mode, phone frame, product flows, design change log, hints and deep links. Source-only React package for Vite projects.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./style.css": "./src/shell.css"
+  },
+  "files": ["src", "README.md"],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "~6.0.2"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}
