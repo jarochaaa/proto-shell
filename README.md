@@ -14,7 +14,7 @@ Every piece is optional: leave a field out of the config and its button is not r
 
 ```bash
 # local (sibling folder)
-npm i "file:/Users/j.arocha/Documents/Dmarts Design/proto-shell"
+npm i "file:../proto-shell"
 # once the repo is on GitHub
 npm i github:jarochaaa/proto-shell
 ```
