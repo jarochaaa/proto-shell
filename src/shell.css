@@ -109,10 +109,9 @@ html:has(.ps-stage) body {
   /* Title card */
   .ps-board__title {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
     height: var(--ps-title-h);
     padding: 0 24px;
     border-radius: 16px;
@@ -372,7 +371,9 @@ html:has(.ps-stage) body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   }
   .ps-expand-fab:hover { background: #ffe14d; }
-  .ps-expand-fab--title { width: 40px; height: 40px; box-shadow: none; }
+  .ps-expand-fab--title { width: 28px; height: 28px; box-shadow: none; }
+  .ps-expand-fab--title svg { width: 16px; height: 16px; }
+  .ps-board__title-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .ps-proto-nav {
     z-index: 30;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -634,6 +635,3 @@ html:has(.ps-stage) body {
 .ps-copy-link:hover { border-color: var(--ps-board-cyan); }
 .ps-copy-link:focus-visible { outline: 2px solid var(--ps-board-cyan); outline-offset: 2px; }
 
-/* Expand button inside the title card: tooltip to the left (the button sits on the right edge) */
-.ps-expand-fab--title::after { inset-inline-start: auto; inset-inline-end: calc(100% + 12px); }
-.ps-expand-fab--title::before { inset-inline-start: auto; inset-inline-end: calc(100% + 6px); border-inline-end-color: transparent; border-inline-start-color: #111; border-inline-start-width: 6px; border-inline-end-width: 0; }

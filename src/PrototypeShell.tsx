@@ -113,7 +113,12 @@ export function PrototypeShell({ config }: { config: ShellConfig }) {
             <section key={p.id} className={`ps-board__web ps-board__web--${kind}${expandedId === p.id ? ' is-expanded' : ''}`} aria-label={p.productLabel ?? p.title}>
               <header className="ps-board__title">
                 <div className="ps-board__title-text">
-                  <h2>{p.title}</h2>
+                  <div className="ps-board__title-head">
+                    <h2>{p.title}</h2>
+                    <button type="button" className="ps-expand-fab ps-expand-fab--title" aria-label="Expand prototype" data-tip="Expand prototype" onClick={() => setExpandedId(p.id)}>
+                      <IconExpand />
+                    </button>
+                  </div>
                   {((p.personas && p.personas.length > 0) || (p.tags && p.tags.length > 0)) && (
                     <div className="ps-board__tags">
                       {p.personas?.map((r) => (
@@ -129,9 +134,6 @@ export function PrototypeShell({ config }: { config: ShellConfig }) {
                     </div>
                   )}
                 </div>
-                <button type="button" className="ps-expand-fab ps-expand-fab--title" aria-label="Expand prototype" data-tip="Expand prototype" onClick={() => setExpandedId(p.id)}>
-                  <IconExpand />
-                </button>
               </header>
               <div className="ps-board__row">
                 <div className={`ps-product${kind === 'app' ? ' ps-product--app' : ''}${builtIn ? ' ps-product--phone ps-iphone' : ''}${framed ? ' ps-product--framed' : ''}`} data-dark={ctx.dark ? '' : undefined}>

@@ -1,6 +1,6 @@
 {
   "name": "proto-shell",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Prototype testing shell: expand button, control panel, dark mode, phone frame, product flows, design change log, hints and deep links. Source-only React package for Vite projects.",
   "type": "module",
   "license": "UNLICENSED",

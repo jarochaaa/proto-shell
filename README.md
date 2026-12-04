@@ -2,7 +2,7 @@
 
 The prototype testing shell used in the Cockpit prototype, as a source-only React package for Vite projects. Wrap your product in it and you get:
 
-- **Expand** button (yellow, on the right of each product's title card) with Escape to collapse. A web product fills the window; an app keeps its own size and is just centred. A floating button brings the prototype UI back
+- **Expand** button (yellow, right next to the title in each product's title card) with Escape to collapse. A web product fills the window; an app keeps its own size and is just centred. A floating button brings the prototype UI back
 - **Control panel**: Dark Mode, Mobile Version (iPhone frame), Product Flows drawer, Design Change Log, your own panels and links, your own toggles
 - **Product Flows**: one drawer per product (its button only shows that product's flows): use cases, edge cases and the full list of views, each one a jump to a preset
 - **Design Change Log**: one markdown file per version, newest first
