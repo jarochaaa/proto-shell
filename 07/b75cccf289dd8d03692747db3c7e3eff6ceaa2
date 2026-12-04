@@ -1,0 +1,25 @@
+package.json
+  s_8c158e5be5b49f::t_ec41fda55ace4c 3
+src/PrototypeShell.tsx
+  s_8c158e5be5b49f::t_ec41fda55ace4c 116-121
+README.md
+  s_8c158e5be5b49f::t_ec41fda55ace4c 5
+src/shell.css
+  s_8c158e5be5b49f::t_ec41fda55ace4c 112-114,374-376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "07b75cccf289dd8d03692747db3c7e3eff6ceaa2",
+  "prompts": {},
+  "sessions": {
+    "s_8c158e5be5b49f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "57b76f93-2131-419f-8b79-ce132b421a5a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Javier Arocha <arocha.grafico@gmail.com>"
+    }
+  }
+}
