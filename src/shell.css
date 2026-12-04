@@ -109,15 +109,23 @@ html:has(.ps-stage) body {
   /* Title card */
   .ps-board__title {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     height: var(--ps-title-h);
     padding: 0 24px;
     border-radius: 16px;
     background: var(--ps-board-surface);
     border: 1px solid var(--ps-board-border);
     color: var(--ps-board-text);
+  }
+  .ps-board__title-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
   }
   .ps-board__title h2 {
     margin: 0;
@@ -364,6 +372,7 @@ html:has(.ps-stage) body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   }
   .ps-expand-fab:hover { background: #ffe14d; }
+  .ps-expand-fab--title { width: 40px; height: 40px; box-shadow: none; }
   .ps-proto-nav {
     z-index: 30;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
@@ -508,9 +517,14 @@ html:has(.ps-stage) body {
   .ps-stage--expanded .ps-board__title,
   .ps-stage--expanded .ps-side { display: none; }
   .ps-stage--expanded .ps-board { padding: 0; display: block; }
-  .ps-stage--expanded .ps-board__web,
-  .ps-stage--expanded .ps-board__row { width: 100%; height: 100%; margin: 0; padding: 0; }
-  .ps-stage--expanded .ps-product { width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; }
+  .ps-stage--expanded .ps-board__web:not(.is-expanded) { display: none; }
+  .ps-stage--expanded-web .ps-board__web,
+  .ps-stage--expanded-web .ps-board__row { width: 100%; height: 100%; margin: 0; padding: 0; }
+  .ps-stage--expanded-web .ps-product { width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; }
+  /* An expanded app keeps its own size: the board just centres it. */
+  .ps-stage--expanded-app { --ps-stage-h: max(560px, calc(100dvh - 48px - var(--ps-title-h) - 16px)); }
+  .ps-stage--expanded-app .ps-board { display: flex; align-items: center; justify-content: center; height: 100dvh; }
+  .ps-stage--expanded-app .ps-board__web { width: auto; }
 }
 
 /* Information Architecture floating table */
@@ -611,7 +625,6 @@ html:has(.ps-stage) body {
   .ps-board__web--app .ps-board__row { width: auto; }
   .ps-product--app { flex: 0 0 auto; width: auto; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; overflow: visible; background: transparent; }
   .ps-product--framed { flex: 0 0 auto; width: auto; border: 0; border-radius: 0; overflow: visible; }
-  .ps-stage--expanded .ps-board__web:not(:first-child) { display: none; }
   .ps-view-tag-row { display: flex; align-items: center; gap: 8px; }
 }
 @media (max-width: 1099px) {
@@ -620,3 +633,7 @@ html:has(.ps-stage) body {
 .ps-copy-link { flex: none; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--ps-board-border); background: transparent; color: var(--ps-board-text); font: 500 11px/1 var(--ps-board-font); cursor: pointer; }
 .ps-copy-link:hover { border-color: var(--ps-board-cyan); }
 .ps-copy-link:focus-visible { outline: 2px solid var(--ps-board-cyan); outline-offset: 2px; }
+
+/* Expand button inside the title card: tooltip to the left (the button sits on the right edge) */
+.ps-expand-fab--title::after { inset-inline-start: auto; inset-inline-end: calc(100% + 12px); }
+.ps-expand-fab--title::before { inset-inline-start: auto; inset-inline-end: calc(100% + 6px); border-inline-end-color: transparent; border-inline-start-color: #111; border-inline-start-width: 6px; border-inline-end-width: 0; }

@@ -2,11 +2,11 @@
 
 The prototype testing shell used in the Cockpit prototype, as a source-only React package for Vite projects. Wrap your product in it and you get:
 
-- **Expand** button (yellow, floating) with Escape to collapse; the product fills the window when expanded
+- **Expand** button (yellow, on the right of each product's title card) with Escape to collapse. A web product fills the window; an app keeps its own size and is just centred. A floating button brings the prototype UI back
 - **Control panel**: Dark Mode, Mobile Version (iPhone frame), Product Flows drawer, Design Change Log, your own panels and links, your own toggles
-- **Product Flows**: use cases, edge cases and the full list of views, each one a jump to a preset
+- **Product Flows**: one drawer per product (its button only shows that product's flows): use cases, edge cases and the full list of views, each one a jump to a preset
 - **Design Change Log**: one markdown file per version, newest first
-- **App language** switch, view tag, title and tags, free sidebar slot (hints)
+- **App language** switch, view tag, title, user personas (purple) and tags (neutral), free sidebar slot (hints)
 
 Every piece is optional: leave a field out of the config and its button is not rendered.
 
@@ -37,7 +37,8 @@ const config: ShellConfig = {
     {
       id: 'web',
       title: 'My Product - Prototype',
-      tags: ['Store Manager'],
+      personas: ['Store Manager'],                   // user personas: the only purple chips
+      tags: [],                                      // other neutral chips (clusters, markets...)
       viewTag: <>View <b>V1</b></>,
       copyLink: true,                                // "Copy link" next to the view tag; or () => url
       flows: { presets, activeCode, onJump },        // navigator group for this product; omit to hide
@@ -67,7 +68,7 @@ export default function App() {
 }
 ```
 
-`dark` and `phone` are only state, per product: the product decides what to do with them (swap its theme tokens, force its mobile layout). The shell sets `data-dark` on the product box. For `kind: 'web'` the Mobile Version toggle wraps the product in `frame` (yours) or the built-in iPhone frame; for `kind: 'app'` the product is always framed. Expanded mode and phone widths (< 1100 px) show the first product only. Product Flows shows one group per product.
+`dark` and `phone` are only state, per product: the product decides what to do with them (swap its theme tokens, force its mobile layout). The shell sets `data-dark` on the product box. For `kind: 'web'` the Mobile Version toggle wraps the product in `frame` (yours) or the built-in iPhone frame; for `kind: 'app'` the product is always framed. Expanding a product hides the other one; phone widths (< 1100 px) show the first product only. Each product's Product Flows button opens only its own flows. `startExpanded` is `true` (first product), a product id, or `false`.
 
 All CSS classes are prefixed `ps-` and variables `--ps-*`, so they do not collide with the host project.
 

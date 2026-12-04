@@ -30,16 +30,17 @@ function PhoneFrame({ children }: { children: ReactNode }) {
  */
 export function PrototypeShell({ config }: { config: ShellConfig }) {
   const { products, changelog, startExpanded = true, escapeIgnoreSelector } = config;
-  const [expanded, setExpanded] = useState(startExpanded);
+  const [expandedId, setExpandedId] = useState<string | null>(startExpanded ? (typeof startExpanded === 'string' ? startExpanded : (products[0]?.id ?? null)) : null);
+  const expanded = expandedId !== null;
   const [state, setState] = useState<Record<string, { dark: boolean; phone: boolean }>>(() => Object.fromEntries(products.map((p) => [p.id, { dark: !!p.initialDark, phone: false }])));
-  const [flowsOpen, setFlowsOpen] = useState(false);
+  const [flowsFor, setFlowsFor] = useState<string | null>(null);
   const [logOpen, setLogOpen] = useState(false);
   const [panel, setPanel] = useState<{ product: string; id: string } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
 
   useEffect(() => {
     if (!expanded) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && !(escapeIgnoreSelector && document.querySelector(escapeIgnoreSelector)) && setExpanded(false);
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && !(escapeIgnoreSelector && document.querySelector(escapeIgnoreSelector)) && setExpandedId(null);
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
   }, [expanded, escapeIgnoreSelector]);
@@ -51,11 +52,11 @@ export function PrototypeShell({ config }: { config: ShellConfig }) {
       productId: p.id,
       dark: st.dark,
       phone: st.phone,
-      expanded,
+      expanded: expandedId === p.id,
       setDark: (v) => (patch('dark', v), p.onDarkChange?.(v)),
       setPhone: (v) => (patch('phone', v), p.onPhoneChange?.(v)),
-      setExpanded,
-      openFlows: () => setFlowsOpen(true),
+      setExpanded: (v) => setExpandedId((c) => (v ? p.id : c === p.id ? null : c)),
+      openFlows: () => setFlowsFor(p.id),
       open: (id) => setPanel({ product: p.id, id }),
     };
   };
@@ -81,20 +82,21 @@ export function PrototypeShell({ config }: { config: ShellConfig }) {
     }
   };
 
-  const label = expanded ? 'Show prototype UI' : 'Expand prototype';
   const active = panel ? products.find((p) => p.id === panel.product) : undefined;
   const activePanel = active?.panels?.find((x) => x.id === panel?.id);
 
   return (
-    <div className={`ps-stage${expanded ? ' ps-stage--expanded' : ''}`}>
+    <div className={`ps-stage${expanded ? ` ps-stage--expanded ps-stage--expanded-${products.find((p) => p.id === expandedId)?.kind ?? 'web'}` : ''}`}>
       <Navigator
-        products={products.map((p) => ({ id: p.id, title: p.title, flows: p.flows }))}
-        open={flowsOpen}
-        onToggle={() => setFlowsOpen(!flowsOpen)}
+        products={products.filter((p) => p.id === flowsFor).map((p) => ({ id: p.id, title: p.title, flows: p.flows }))}
+        open={flowsFor !== null}
+        onToggle={() => setFlowsFor(null)}
         action={
-          <button type="button" className="ps-expand-fab" aria-label={label} data-tip={label} aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
-            {expanded ? <IconCollapse /> : <IconExpand />}
-          </button>
+          expanded && (
+            <button type="button" className="ps-expand-fab" aria-label="Show prototype UI" data-tip="Show prototype UI" aria-pressed onClick={() => setExpandedId(null)}>
+              <IconCollapse />
+            </button>
+          )
         }
       />
       <div className={`ps-board${products.length > 1 ? ' ps-board--multi' : ''}`}>
@@ -108,18 +110,28 @@ export function PrototypeShell({ config }: { config: ShellConfig }) {
           const phoneToggle = p.toggles?.phone ?? kind === 'web';
           const builtIn = showPhone && !p.frame;
           return (
-            <section key={p.id} className={`ps-board__web ps-board__web--${kind}`} aria-label={p.productLabel ?? p.title}>
+            <section key={p.id} className={`ps-board__web ps-board__web--${kind}${expandedId === p.id ? ' is-expanded' : ''}`} aria-label={p.productLabel ?? p.title}>
               <header className="ps-board__title">
-                <h2>{p.title}</h2>
-                {p.tags && p.tags.length > 0 && (
-                  <div className="ps-board__tags">
-                    {p.tags.map((r) => (
-                      <span key={r} className="ps-board__tag ps-board__tag--user">
-                        <b>{r}</b>
-                      </span>
-                    ))}
-                  </div>
-                )}
+                <div className="ps-board__title-text">
+                  <h2>{p.title}</h2>
+                  {((p.personas && p.personas.length > 0) || (p.tags && p.tags.length > 0)) && (
+                    <div className="ps-board__tags">
+                      {p.personas?.map((r) => (
+                        <span key={`persona-${r}`} className="ps-board__tag ps-board__tag--user">
+                          <b>{r}</b>
+                        </span>
+                      ))}
+                      {p.tags?.map((r) => (
+                        <span key={`tag-${r}`} className="ps-board__tag">
+                          {r}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button type="button" className="ps-expand-fab ps-expand-fab--title" aria-label="Expand prototype" data-tip="Expand prototype" onClick={() => setExpandedId(p.id)}>
+                  <IconExpand />
+                </button>
               </header>
               <div className="ps-board__row">
                 <div className={`ps-product${kind === 'app' ? ' ps-product--app' : ''}${builtIn ? ' ps-product--phone ps-iphone' : ''}${framed ? ' ps-product--framed' : ''}`} data-dark={ctx.dark ? '' : undefined}>
@@ -159,7 +171,7 @@ export function PrototypeShell({ config }: { config: ShellConfig }) {
                       </ShellButton>
                     )}
                     {p.flows && (
-                      <ShellButton icon={<IconFlows />} onClick={() => setFlowsOpen(true)}>
+                      <ShellButton icon={<IconFlows />} onClick={() => setFlowsFor(p.id)}>
                         Product Flows
                       </ShellButton>
                     )}

@@ -73,7 +73,9 @@ export interface ProductConfig {
   kind?: 'web' | 'app';
   /** Heading of this product's title card, e.g. "Pelican - Mobile app - Prototype". */
   title: string;
-  /** Chips next to the title (user roles, clusters...). */
+  /** User personas of this product (e.g. "Store Manager"). The only chips drawn in purple. */
+  personas?: string[];
+  /** Other neutral chips next to the title (clusters, markets...). Never purple: personas go in `personas`. */
   tags?: string[];
   /** Text of the view tag at the top of this product's side column, e.g. <>View <b>SM1</b></>. */
   viewTag?: ReactNode;
@@ -117,8 +119,8 @@ export interface ShellConfig {
   products: ProductConfig[];
   /** Design change log (shared): markdown files keyed by path, e.g. `import.meta.glob('./changelog/*.md', { query: '?raw', import: 'default', eager: true })`. Omit to hide the button. */
   changelog?: Record<string, string>;
-  /** Start with only the first product visible (floating button brings the prototype UI back). Default true. */
-  startExpanded?: boolean;
+  /** Start with one product expanded (full window; the floating button brings the prototype UI back). `true` expands the first product, a string expands the product with that id. Default true. */
+  startExpanded?: boolean | string;
   /** Escape collapses the expanded view unless something matching this selector is open. */
   escapeIgnoreSelector?: string;
 }
